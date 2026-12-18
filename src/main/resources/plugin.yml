@@ -1,0 +1,144 @@
+name: Stonesit
+version: '${version}'
+main: de.Z7534.stonesit.Stonesit
+api-version: '26.2'
+load: POSTWORLD
+authors: [Z7534]
+description: '${description}'
+softdepend: [Ztone, WorldGuard, PlaceholderAPI]
+
+commands:
+  sit:
+    description: Setzt dich auf den Boden oder einen Block
+    usage: /<command>
+    aliases: [gsit, stonesit]
+    permission: stonesit.sit
+  lay:
+    description: Legt dich auf den Boden
+    usage: /<command>
+    aliases: [glay, layback, glayback]
+    permission: stonesit.lay
+  legsup:
+    description: Legt dich mit angewinkelten Beinen hin
+    usage: /<command>
+    aliases: [glegsup]
+    permission: stonesit.legsup
+  spin:
+    description: Startet eine 360-Grad-Spin-Animation
+    usage: /<command>
+    aliases: [gspin, stonespin]
+    permission: stonesit.spin
+  stonesitreload:
+    description: Laedt die Stonesit-Konfiguration neu
+    usage: /<command>
+    aliases: [gsitreload]
+    permission: stonesit.reload
+
+permissions:
+  stonesit.*:
+    description: Voller Zugriff auf alle Stonesit-Funktionen
+    default: op
+    children:
+      stonesit.sit.*: true
+      stonesit.pose.*: true
+      stonesit.playersit.*: true
+      stonesit.entitysit.*: true
+      stonesit.kick.*: true
+      stonesit.bypass.*: true
+      stonesit.reload: true
+      stonesit.admin: true
+  stonesit.admin:
+    description: Admin-Zugriff auf Stonesit inkl. Schutz vor Sneak-Abwurf und Kicken
+    default: op
+    children:
+      stonesit.bypass.sneakeject: true
+      stonesit.bypass.kick: true
+      stonesit.entitysit.*: true
+      stonesit.reload: true
+  stonesit.sit.*:
+    description: Alle Block-Sit Berechtigungen
+    default: true
+    children:
+      stonesit.sit: true
+      stonesit.sitclick: true
+  stonesit.sit:
+    description: Erlaubt die Nutzung von /sit (/gsit)
+    default: true
+  stonesit.sitclick:
+    description: Erlaubt das Hinsetzen per Rechtsklick auf Stufen/Treppen/Teppiche
+    default: true
+  stonesit.pose.*:
+    description: Alle Pose-Berechtigungen (/lay, /legsup, /spin)
+    default: true
+    children:
+      stonesit.lay: true
+      stonesit.legsup: true
+      stonesit.spin: true
+  stonesit.lay:
+    description: Erlaubt die Nutzung von /lay
+    default: true
+  stonesit.legsup:
+    description: Erlaubt die Nutzung von /legsup
+    default: true
+  stonesit.spin:
+    description: Erlaubt die Nutzung von /spin
+    default: true
+  stonesit.playersit.*:
+    description: Alle PlayerSit Berechtigungen
+    default: true
+    children:
+      stonesit.playersit: true
+  stonesit.playersit:
+    description: Erlaubt das Setzen auf andere Spieler per Rechtsklick
+    default: true
+  stonesit.entitysit.*:
+    description: Alle EntitySit Berechtigungen
+    default: true
+    children:
+      stonesit.entitysit: true
+  stonesit.entitysit:
+    description: Erlaubt das Setzen auf Entities per Rechtsklick
+    default: true
+  stonesit.kick.*:
+    description: Erlaubt das Kicken sitzender/liegender Spieler von Bloecken
+    default: op
+    children:
+      stonesit.kick.sit: true
+      stonesit.kick.pose: true
+  stonesit.kick.sit:
+    description: Erlaubt das Kicken eines sitzenden Spielers von seinem Block
+    default: op
+  stonesit.kick.pose:
+    description: Erlaubt das Kicken eines liegenden Spielers von seinem Block
+    default: op
+  stonesit.bypass.*:
+    description: Umgeht alle Stonesit-Einschraenkungen und schuetzt vor Sneak-Abwurf
+    default: op
+    children:
+      stonesit.bypass.sneakeject: true
+      stonesit.bypass.kick: true
+      stonesit.entitysit.*: true
+      stonesit.bypass.command: true
+      stonesit.bypass.world: true
+      stonesit.bypass.region: true
+  stonesit.bypass.sneakeject:
+    description: Verhindert das Abwerfen vom Kopf
+    default: op
+  stonesit.bypass.onsit:
+    description: Verhindert, dass sich andere Spieler auf deinen Kopf setzen koennen
+    default: false
+  stonesit.bypass.kick:
+    description: Verhindert, dass man als Admin von Koepfen/Bloecken/Entities gekickt werden kann
+    default: op
+  stonesit.bypass.command:
+    description: Umgeht die Command-Blacklist waehrend des Sitzens/Liegens
+    default: op
+  stonesit.bypass.world:
+    description: Umgeht die World-Blacklist/Whitelist
+    default: op
+  stonesit.bypass.region:
+    description: Umgeht Regions-Einschraenkungen beim Sitzen/Liegen
+    default: op
+  stonesit.reload:
+    description: Erlaubt das Neuladen der Stonesit-Konfiguration (/stonesitreload)
+    default: op

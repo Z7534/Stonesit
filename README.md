@@ -1,0 +1,70 @@
+# 🪑 Stonesit – Sit-, Pose- & PlayerSit-Plugin (Paper 26.2)
+
+Willkommen in der offiziellen Dokumentation für **Stonesit** (Version 1.0.0).  
+Stonesit ist das aus **Ztone** ausgelagerte, eigenständige Sit-, Lay-, LegsUp-, Spin- und PlayerSit-Plugin für Minecraft Paper-, Purpur- und Leaf-Server (API 26.2, Java 25).
+
+---
+
+## 📑 Inhaltsverzeichnis
+1. [Übersicht & Features](#-übersicht--features)
+2. [Befehle & Berechtigungen](#1-befehle--berechtigungen)
+3. [Integrationen (Ztone Claims, WorldGuard, PlaceholderAPI)](#2-integrationen)
+4. [Konfiguration](#3-konfiguration)
+5. [Kompilierung & Entwicklung](#4-kompilierung--entwicklung)
+6. [Changelog v1.0.0](#5-changelog-v100)
+
+---
+
+## 🧩 Übersicht & Features
+
+* **Block-Sitzen (`/sit` & Rechtsklick):** Sitzen auf Treppen, Stufen, Teppichen sowie beliebigen Blöcken per `/sit` (`/gsit`, `/stonesit`).
+* **Posen (`/lay`, `/legsup`, `/spin`):** Hinlegen (inkl. optionalem Nacht-Skip ohne Respawn-Punkt und geradem Blick nach oben), Beine hochlegen sowie 360°-Spin-Animation.
+* **PlayerSit & EntitySit:** Auf andere Spieler (stapelbar) oder Entities setzen, inkl. Admin-Schutz vor Sneak-Abwurf & Kicken (`stonesit.bypass.sneakeject`, `stonesit.bypass.kick`, `stonesit.bypass.onsit`).
+* **Optionale Ztone-Claims-Anbindung:** Erkennt automatisch ein installiertes `Ztone`-Plugin und prüft Claim-`SIT`-Rechte, Claim-Bans, Clan-/Ally-Trust sowie `claims.admin.bypass.sit`.
+* **Optionale WorldGuard-Anbindung:** Registriert die WorldGuard-Flag `sit` beim Serverstart.
+
+---
+
+## 1. Befehle & Berechtigungen
+
+| Befehl | Aliase | Beschreibung | Berechtigung |
+| :--- | :--- | :--- | :--- |
+| `/sit` | `/gsit`, `/stonesit` | Setzt dich auf den aktuellen Block | `stonesit.sit` |
+| `/lay` | `/glay`, `/layback`, `/glayback` | Legt dich auf den aktuellen Block | `stonesit.lay` |
+| `/legsup` | `/glegsup` | Legt dich mit angewinkelten Beinen hin | `stonesit.legsup` |
+| `/spin` | `/gspin`, `/stonespin` | Startet eine 360°-Spin-Animation | `stonesit.spin` |
+| `/stonesitreload` | `/gsitreload` | Lädt `config.yml` neu | `stonesit.reload` |
+
+---
+
+## 2. Integrationen
+
+* **Ztone (optional, `softdepend`):** Automatische Prüfung von Claim-`SIT`-Rechten, Claim-Bans und Eviction über `ZtoneClaimsHook`.
+* **WorldGuard (optional, `softdepend`):** Registriert die Custom-Flag `sit` (`/rg flag <region> sit allow|deny`).
+* **PlaceholderAPI (optional, `softdepend`):** Registriert `%stonesit_...%` und `%gsit_...%`.
+
+---
+
+## 3. Konfiguration
+
+*Konfigurationsdatei:* `plugins/Stonesit/config.yml`  
+Alle Nachrichten werden automatisch in SmallCaps formatiert.
+
+---
+
+## 4. Kompilierung & Entwicklung
+
+```powershell
+$env:JAVA_HOME = "C:\Program Files\Java\jdk-25.0.3"
+.\gradlew.bat build --no-daemon
+```
+Die fertige JAR liegt unter `build/libs/Stonesit-1.0.0.jar`.
+
+---
+
+## 5. Changelog v1.0.0
+
+### 🚀 Eigenständiges Release (aus Ztone extrahiert)
+* **Auslagerung aus Ztone:** Das komplette StoneSit-Modul wurde als eigenständiges Paper-26.2-Plugin (`de.Z7534.stonesit.Stonesit`) extrahiert.
+* **Ztone-Claims-Hook:** Optionale Reflection-Integration (`ZtoneClaimsHook`) für Claim-Sit-Rechte, Claim-Bans, Clan-/Ally-Trust und Evictions ohne harte Compile-Abhängigkeit.
+* **Inkl. `/lay`-Kopf-Fix:** Der Kopf schaut bei `/lay` und `/legsup` stets sauber gerade nach oben.
