@@ -102,6 +102,8 @@ public final class Stonesit extends JavaPlugin {
             }
         }
 
+        new de.Z7534.stonesit.util.GitHubUpdateChecker(this, "Z7534", "Stonesit", "stonesit.admin").start();
+
         getLogger().info("Stonesit v" + getDescription().getVersion() + " wurde aktiviert.");
     }
 

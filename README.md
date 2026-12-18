@@ -1,6 +1,6 @@
 # 🪑 Stonesit – Sit-, Pose- & PlayerSit-Plugin (Paper 26.2)
 
-Willkommen in der offiziellen Dokumentation für **Stonesit** (Version 1.0.0).  
+Willkommen in der offiziellen Dokumentation für **Stonesit** (Version 1.1.0).  
 Stonesit ist das aus **Ztone** ausgelagerte, eigenständige Sit-, Lay-, LegsUp-, Spin- und PlayerSit-Plugin für Minecraft Paper-, Purpur- und Leaf-Server (API 26.2, Java 25).
 
 ---
@@ -58,7 +58,7 @@ Alle Nachrichten werden automatisch in SmallCaps formatiert.
 $env:JAVA_HOME = "C:\Program Files\Java\jdk-25.0.3"
 .\gradlew.bat build --no-daemon
 ```
-Die fertige JAR liegt unter `build/libs/Stonesit-1.0.0.jar`.
+Die fertige JAR liegt unter `build/libs/Stonesit-1.1.0.jar`.
 
 ---
 
@@ -68,3 +68,12 @@ Die fertige JAR liegt unter `build/libs/Stonesit-1.0.0.jar`.
 * **Auslagerung aus Ztone:** Das komplette StoneSit-Modul wurde als eigenständiges Paper-26.2-Plugin (`de.Z7534.stonesit.Stonesit`) extrahiert.
 * **Ztone-Claims-Hook:** Optionale Reflection-Integration (`ZtoneClaimsHook`) für Claim-Sit-Rechte, Claim-Bans, Clan-/Ally-Trust und Evictions ohne harte Compile-Abhängigkeit.
 * **Inkl. `/lay`-Kopf-Fix:** Der Kopf schaut bei `/lay` und `/legsup` stets sauber gerade nach oben.
+
+---
+
+## 6. Changelog v1.1.0
+
+### 🔔 GitHub-Update-Checker
+* **Versionierung:** Plugin auf Version `1.1.0` (`+0.1.0` Minor) angehoben.
+* **Automatischer GitHub-Update-Checker:** Prüft beim Start asynchron auf neue Releases (`Z7534/Stonesit`) und benachrichtigt Admins (`stonesit.admin`) beim Join mit klickbarem Link.
+* **Automatisches Config-Update:** `ConfigUtil.loadAndSync` ergänzt fehlende Optionen in `config.yml` automatisch bei jedem Start & Reload.
