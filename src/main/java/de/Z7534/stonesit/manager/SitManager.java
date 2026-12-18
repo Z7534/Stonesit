@@ -98,6 +98,9 @@ public final class SitManager {
         }
         seats.clear();
         blockSeats.clear();
+        internalTeleporting.clear();
+        carrierTeleportingAdmins.clear();
+        internalDismounting.clear();
     }
 
     public boolean isBlockWithSeat(Block block) {
@@ -383,9 +386,13 @@ public final class SitManager {
                 entity.teleport(location, PlayerTeleportEvent.TeleportCause.PLUGIN);
             }
         } finally {
-            Bukkit.getScheduler().runTask(plugin, () -> {
+            if (plugin.isEnabled()) {
+                Bukkit.getScheduler().runTask(plugin, () -> {
+                    internalTeleporting.remove(uuid);
+                });
+            } else {
                 internalTeleporting.remove(uuid);
-            });
+            }
         }
         if (!protectedBefore.isEmpty() && entity.getPassengers().isEmpty()) {
             handleCarrierTeleport(entity, location);
@@ -536,6 +543,10 @@ public final class SitManager {
             return null;
         }
 
+        StoneSitPose existingPose = getPoseByPlayer(player);
+        if (existingPose != null) {
+            removePose(existingPose, StopReason.SWITCH);
+        }
         Seat existingSeat = getSeatByEntity(player);
         if (existingSeat != null) {
             removeSeat(existingSeat, StopReason.SWITCH);
