@@ -243,6 +243,14 @@ public final class SitListener implements Listener {
         }
 
         Player player = event.getPlayer();
+
+        if (rightClicked.getScoreboardTags().contains(SitManager.HEAD_HITBOX_TAG)) {
+            if (!player.isSneaking() && rightClicked.addPassenger(player)) {
+                event.setCancelled(true);
+            }
+            return;
+        }
+
         if (rightClicked instanceof Player target) {
             handlePlayerSit(event, player, target);
         }
@@ -260,6 +268,14 @@ public final class SitListener implements Listener {
         }
 
         Player player = event.getPlayer();
+
+        if (rightClicked.getScoreboardTags().contains(SitManager.HEAD_HITBOX_TAG)) {
+            if (!player.isSneaking() && rightClicked.addPassenger(player)) {
+                event.setCancelled(true);
+            }
+            return;
+        }
+
         if (PassengerUtil.isEntityInPassengerList(rightClicked, player)) {
             event.setCancelled(true);
             return;

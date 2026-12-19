@@ -14,6 +14,8 @@ import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.block.data.BlockData;
 import org.bukkit.block.data.type.Bed;
+import org.bukkit.entity.ArmorStand;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffectType;
 
@@ -349,7 +351,13 @@ public final class StoneSitPose {
     private final Object hideNameEntity;
     private final int hideNameEntityId;
 
+    private Entity headHitbox;
+    private final double headHitboxX;
+    private final double headHitboxY;
+    private final double headHitboxZ;
+
     private final Location blockLocation;
+    private final Location seatLocation;
     private final Block bedBlock;
     private final Object bedPos;
     private final BlockFace direction;
@@ -386,6 +394,7 @@ public final class StoneSitPose {
 
         Location seatLocation = seat.getLocation();
         this.blockLocation = seatLocation.clone();
+        this.seatLocation = seatLocation;
         this.blockLocation.setY(blockLocation.getWorld().getMinHeight());
         this.bedBlock = blockLocation.getBlock();
         this.bedPos = BLOCK_POS_CTOR.newInstance(
@@ -415,6 +424,19 @@ public final class StoneSitPose {
         ENTITY_ABS_SNAP_TO.invoke(playerNpc, seatLocation.getX(), offset, seatLocation.getZ(), yaw, pitch);
 
         this.direction = getCardinalDirection(seatLocation.getYaw());
+        if (poseType == PoseType.LAY) {
+            // Rendered head center of the sleeping NPC: P + d * (0.1 + 0.0215625 * scale), d = bed orientation (= fake bed facing).
+            BlockFace headDirection = direction.getOppositeFace();
+            double headOffset = 0.1d + (0.0215625d * scale);
+            // Small armor stand passenger attachment is 0.9875; sitter feet Y must equal the leg seat (seatY + 1.2 * scale + 0.5 - 0.6 * sitterScale).
+            this.headHitboxX = seatLocation.getX() + (headDirection.getModX() * headOffset);
+            this.headHitboxY = seatLocation.getY() + (1.2d * scale) - 0.4875d;
+            this.headHitboxZ = seatLocation.getZ() + (headDirection.getModZ() * headOffset);
+        } else {
+            this.headHitboxX = Double.NaN;
+            this.headHitboxY = Double.NaN;
+            this.headHitboxZ = Double.NaN;
+        }
 
         if (poseType != PoseType.SPIN) {
             Bed fakeBedData = (Bed) Material.WHITE_BED.createBlockData();
@@ -554,6 +576,22 @@ public final class StoneSitPose {
             }
 
             attachHideNameEntity(hideNameEntity, playerNpc);
+
+            if (poseType == PoseType.LAY && !Double.isNaN(headHitboxY)) {
+                Location headLoc = new Location(seatPlayer.getWorld(), headHitboxX, headHitboxY, headHitboxZ);
+                headHitbox = seatPlayer.getWorld().spawn(headLoc, ArmorStand.class, stand -> {
+                    stand.setPersistent(false);
+                    stand.setInvisible(true);
+                    stand.setGravity(false);
+                    stand.setMarker(false);
+                    stand.setInvulnerable(true);
+                    stand.setSmall(true);
+                    stand.setBasePlate(false);
+                    stand.setSilent(true);
+                    stand.addScoreboardTag(SitManager.HEAD_HITBOX_TAG);
+                });
+            }
+
             List<Object> selfPackets = new ArrayList<>(3);
             selfPackets.add(createAddEntityPacket(hideNameEntity));
             Object hideData = ENTITY_GET_ENTITY_DATA.invoke(hideNameEntity);
@@ -650,6 +688,10 @@ public final class StoneSitPose {
     public void remove() {
         this.removed = true;
         try {
+            if (headHitbox != null && headHitbox.isValid()) {
+                headHitbox.remove();
+                headHitbox = null;
+            }
             setEquipmentVisibility(true);
             seatPlayer.updateInventory();
 

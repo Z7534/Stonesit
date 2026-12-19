@@ -1,6 +1,6 @@
 # 🪑 Stonesit – Sit-, Pose- & PlayerSit-Plugin (Paper 26.2)
 
-Willkommen in der offiziellen Dokumentation für **Stonesit** (Version 1.1.3).  
+Willkommen in der offiziellen Dokumentation für **Stonesit** (Version 1.2.0).  
 Stonesit ist das aus **Ztone** ausgelagerte, eigenständige Sit-, Lay-, LegsUp-, Spin- und PlayerSit-Plugin für Minecraft Paper-, Purpur- und Leaf-Server (API 26.2, Java 25).
 
 ---
@@ -58,7 +58,7 @@ Alle Nachrichten werden automatisch in SmallCaps formatiert.
 $env:JAVA_HOME = "C:\Program Files\Java\jdk-25.0.3"
 .\gradlew.bat build --no-daemon
 ```
-Die fertige JAR liegt unter `build/libs/Stonesit-1.1.3.jar`.
+Die fertige JAR liegt unter `build/libs/Stonesit-1.2.0.jar`.
 
 ---
 
@@ -101,3 +101,9 @@ Die fertige JAR liegt unter `build/libs/Stonesit-1.1.3.jar`.
 
 * **Versionierung:** Patch-Update auf $(System.Collections.Hashtable.T).
 * **Build-Fix: Die Version in der plugin.yml wurde nicht neu erzeugt, daher zeigte /pl eine alte Version. processResources registriert Version und Beschreibung nun als Task-Inputs.**
+
+## Changelog v1.2.0
+
+* **Versionierung:** Minor-Update auf `1.2.0` (`+0.1.0`).
+* **`/lay` Kopf-Hitbox (`StoneSitPose.java`):** Der liegende Körper bleibt wie bisher unten auf dem Block. Die unsichtbare Kopf-Hitbox sitzt horizontal am gerenderten Kopfzentrum des liegenden NPCs und in einer Höhe, die per Vanilla-Passenger-Attachment exakt dieselbe Sitzhöhe wie auf den Beinen ergibt; andere Spieler können sich per Rechtsklick auf Beine oder Kopf setzen (Kopf-Sitzen). Die Hitbox verschwindet automatisch, wenn der liegende Spieler aufsteht.
+* **`/legsup`:** Bleibt unverändert.

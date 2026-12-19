@@ -45,6 +45,7 @@ public final class SitManager {
     public static final String SIT_TAG = "StoneSit_Seat";
     public static final String POSE_TAG = "StoneSit_Pose";
     public static final String PLAYERSIT_ENTITY_TAG = "StoneSit_PlayerSitEntity";
+    public static final String HEAD_HITBOX_TAG = "StoneSit_HeadHitbox";
     public static final String PERM_BYPASS_SNEAKEJECT_PREFIX = "stonesit.bypass.sneakeject.";
     private static final String LEGACY_PERM_BYPASS_SNEAKEJECT_PREFIX = "gsit.bypass.sneakeject.";
     public static final String PERM_BYPASS_ONSIT = "stonesit.bypass.onsit";
