@@ -370,6 +370,7 @@ public final class StoneSitPose {
     private final int renderRangeSquared;
 
     private int layTicks = 0;
+    private volatile boolean removed = false;
 
     public StoneSitPose(Stonesit plugin, StoneSitConfig config, Seat seat, PoseType poseType) throws Exception {
         this.plugin = plugin;
@@ -542,6 +543,7 @@ public final class StoneSitPose {
             packets.add(metaNpcPacket);
             packets.add(attributeNpcPacket);
             if (poseType != PoseType.SPIN) {
+                packets.add(teleportNpcPacket);
                 packets.add(PKT_ROTATE_HEAD_CTOR.newInstance(playerNpc, (byte) 0));
             }
 
@@ -573,6 +575,13 @@ public final class StoneSitPose {
 
                 if (config.isPoseLayRest() && layTicks % 100 == 0) {
                     seatPlayer.setStatistic(Statistic.TIME_SINCE_REST, 0);
+                }
+                if (layTicks % 20 == 0) {
+                    for (Player viewer : nearbyPlayers) {
+                        if (viewer.isOnline()) {
+                            sendPacket(viewer, teleportNpcPacket);
+                        }
+                    }
                 }
             }
 
@@ -627,18 +636,19 @@ public final class StoneSitPose {
             return;
         }
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
-            if (viewer.isOnline()) {
+            if (!removed && viewer.isOnline() && nearbyPlayers.contains(viewer)) {
                 sendPacket(viewer, teleportNpcPacket);
                 Bukkit.getScheduler().runTaskLater(plugin, () -> {
-                    if (viewer.isOnline()) {
+                    if (!removed && viewer.isOnline() && nearbyPlayers.contains(viewer)) {
                         sendPacket(viewer, teleportNpcPacket);
                     }
-                }, 2L);
+                }, 8L);
             }
         }, 2L);
     }
 
     public void remove() {
+        this.removed = true;
         try {
             setEquipmentVisibility(true);
             seatPlayer.updateInventory();
@@ -742,6 +752,9 @@ public final class StoneSitPose {
         Object entityDataPacket = PKT_SET_ENTITY_DATA_CTOR.newInstance(npcEntityId, dirtyList);
         for (Player viewer : nearbyPlayers) {
             sendPacket(viewer, entityDataPacket);
+            if (poseType != PoseType.SPIN) {
+                sendPacket(viewer, teleportNpcPacket);
+            }
         }
     }
 

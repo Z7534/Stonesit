@@ -1,6 +1,6 @@
 # 🪑 Stonesit – Sit-, Pose- & PlayerSit-Plugin (Paper 26.2)
 
-Willkommen in der offiziellen Dokumentation für **Stonesit** (Version 1.1.1).  
+Willkommen in der offiziellen Dokumentation für **Stonesit** (Version 1.1.2).  
 Stonesit ist das aus **Ztone** ausgelagerte, eigenständige Sit-, Lay-, LegsUp-, Spin- und PlayerSit-Plugin für Minecraft Paper-, Purpur- und Leaf-Server (API 26.2, Java 25).
 
 ---
@@ -58,7 +58,7 @@ Alle Nachrichten werden automatisch in SmallCaps formatiert.
 $env:JAVA_HOME = "C:\Program Files\Java\jdk-25.0.3"
 .\gradlew.bat build --no-daemon
 ```
-Die fertige JAR liegt unter `build/libs/Stonesit-1.1.1.jar`.
+Die fertige JAR liegt unter `build/libs/Stonesit-1.1.2.jar`.
 
 ---
 
@@ -86,3 +86,11 @@ Die fertige JAR liegt unter `build/libs/Stonesit-1.1.1.jar`.
 * **Versionierung:** Plugin auf Version `1.1.1` (`+0.0.1` Patch) angehoben.
 * **Shutdown-Fix (`SitManager.setEntityLocation`):** `plugin.isEnabled()`-Guard verhindert `IllegalPluginAccessException` bei `onDisable()`, sodass alle Sitze/ArmorStands/Poses/Stacks sauber aufgeräumt werden.
 * **Pose-Leak-Fix (`createPose`):** Bestehende Posen werden vor dem Erstellen einer neuen Pose sauber entfernt; `HttpClient` in `GitHubUpdateChecker` schließt via `try-with-resources`.
+
+---
+
+## 8. Changelog v1.1.2
+
+### 🛏️ `/lay`-Position-Fix (Kein Absinken mehr auf MinHeight / Y=-64)
+* **Versionierung:** Plugin auf Version `1.1.2` (`+0.0.1` Patch) angehoben.
+* **Atomares Spawn-Bundle + Position-Sync (`StoneSitPose.java`):** `teleportNpcPacket` wird nun direkt atomar im Spawn-Bundle nach `metaNpcPacket` (und nach jedem `updateSkin`-EntityData-Paket) sowie als Absicherung alle 20 Ticks gesendet (inkl. `removed`-Guard für verzögerte Tasks). Der liegende Körper kann dadurch bei Lag, Chunk-Loads oder EntityData-Updates nicht mehr unten auf das Fake-Bett (`world.getMinHeight()`) snappen.
