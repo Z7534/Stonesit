@@ -98,7 +98,7 @@ public final class SitCommand implements CommandExecutor, TabCompleter {
 
         if (!config.isSameBlockRest()
                 && (!sitManager.kickSeatEntitiesFromBlock(block, player)
-                || !sitManager.kickPoseEntitiesFromBlock(block, player))) {
+                || !sitManager.kickNonLayPoseEntitiesFromBlock(block, player))) {
             config.sendMessage(player, "action-sit-kick-error");
             return true;
         }

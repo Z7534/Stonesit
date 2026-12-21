@@ -45,7 +45,6 @@ public final class SitManager {
     public static final String SIT_TAG = "StoneSit_Seat";
     public static final String POSE_TAG = "StoneSit_Pose";
     public static final String PLAYERSIT_ENTITY_TAG = "StoneSit_PlayerSitEntity";
-    public static final String HEAD_HITBOX_TAG = "StoneSit_HeadHitbox";
     public static final String PERM_BYPASS_SNEAKEJECT_PREFIX = "stonesit.bypass.sneakeject.";
     private static final String LEGACY_PERM_BYPASS_SNEAKEJECT_PREFIX = "gsit.bypass.sneakeject.";
     public static final String PERM_BYPASS_ONSIT = "stonesit.bypass.onsit";
@@ -518,13 +517,31 @@ public final class SitManager {
     }
 
     public boolean kickPoseEntitiesFromBlock(Block block, Player kicker) {
+        return kickPoseEntitiesFromBlock(block, kicker, false);
+    }
+
+    public boolean kickNonLayPoseEntitiesFromBlock(Block block, Player kicker) {
+        return kickPoseEntitiesFromBlock(block, kicker, true);
+    }
+
+    private boolean kickPoseEntitiesFromBlock(Block block, Player kicker, boolean allowLayCoexistence) {
         if (!isBlockWithPose(block)) {
+            return true;
+        }
+        List<StoneSitPose> blockingPoses = new ArrayList<>();
+        for (StoneSitPose pose : getPosesByBlock(block)) {
+            if (allowLayCoexistence && (pose.getPoseType() == PoseType.LAY || pose.getPoseType() == PoseType.LEGS_UP)) {
+                continue;
+            }
+            blockingPoses.add(pose);
+        }
+        if (blockingPoses.isEmpty()) {
             return true;
         }
         if (!EnvironmentUtil.hasPermission(kicker, "stonesit.kick.pose", "stonesit.kick.*", "GSit.Kick.Pose", "GSit.Kick.*")) {
             return false;
         }
-        for (StoneSitPose pose : new ArrayList<>(getPosesByBlock(block))) {
+        for (StoneSitPose pose : blockingPoses) {
             if (isKickProtected(pose.getPlayer())) {
                 return false;
             }

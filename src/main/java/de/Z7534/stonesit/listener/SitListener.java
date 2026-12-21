@@ -4,6 +4,7 @@ import de.Z7534.stonesit.Stonesit;
 import de.Z7534.stonesit.hook.ZtoneClaimsHook;
 import de.Z7534.stonesit.config.StoneSitConfig;
 import de.Z7534.stonesit.manager.SitManager;
+import de.Z7534.stonesit.model.PoseType;
 import de.Z7534.stonesit.model.Seat;
 import de.Z7534.stonesit.model.StoneSitPose;
 import de.Z7534.stonesit.model.StopReason;
@@ -195,7 +196,7 @@ public final class SitListener implements Listener {
 
         if (!config.isSameBlockRest()
                 && (!sitManager.kickSeatEntitiesFromBlock(clickedBlock, player)
-                || !sitManager.kickPoseEntitiesFromBlock(clickedBlock, player))) {
+                || !sitManager.kickNonLayPoseEntitiesFromBlock(clickedBlock, player))) {
             return;
         }
 
@@ -243,15 +244,10 @@ public final class SitListener implements Listener {
         }
 
         Player player = event.getPlayer();
-
-        if (rightClicked.getScoreboardTags().contains(SitManager.HEAD_HITBOX_TAG)) {
-            if (!player.isSneaking() && rightClicked.addPassenger(player)) {
-                event.setCancelled(true);
-            }
-            return;
-        }
-
         if (rightClicked instanceof Player target) {
+            if (trySitOnLayingPlayer(event, player, target)) {
+                return;
+            }
             handlePlayerSit(event, player, target);
         }
     }
@@ -268,22 +264,54 @@ public final class SitListener implements Listener {
         }
 
         Player player = event.getPlayer();
-
-        if (rightClicked.getScoreboardTags().contains(SitManager.HEAD_HITBOX_TAG)) {
-            if (!player.isSneaking() && rightClicked.addPassenger(player)) {
-                event.setCancelled(true);
-            }
-            return;
-        }
-
         if (PassengerUtil.isEntityInPassengerList(rightClicked, player)) {
             event.setCancelled(true);
             return;
         }
 
         if (rightClicked instanceof Player target) {
+            if (trySitOnLayingPlayer(event, player, target)) {
+                return;
+            }
             handlePlayerSit(event, player, target);
         }
+    }
+
+    private boolean trySitOnLayingPlayer(Cancellable event, Player player, Player target) {
+        if (target == null || target.equals(player)) {
+            return false;
+        }
+        StoneSitPose pose = sitManager.getPoseByPlayer(target);
+        if (pose == null || (pose.getPoseType() != PoseType.LAY && pose.getPoseType() != PoseType.LEGS_UP)) {
+            return false;
+        }
+        event.setCancelled(true);
+        if (!player.isValid() || player.isSneaking() || player.getGameMode() == GameMode.SPECTATOR) {
+            return true;
+        }
+        if (!EnvironmentUtil.hasPermission(player, "stonesit.sit", "stonesit.sitclick", "stonesit.sit.*", "GSit.Sit", "GSit.SitClick", "GSit.Sit.*")) {
+            return true;
+        }
+        if (!environmentUtil.isEntityInAllowedWorld(player)) {
+            return true;
+        }
+        Block headBlock = pose.getSeat().getBlock();
+        if (headBlock == null) {
+            return true;
+        }
+        Seat existingSeat = sitManager.getSeatByEntity(player);
+        if (existingSeat != null && headBlock.equals(existingSeat.getBlock())) {
+            return true;
+        }
+        if (!environmentUtil.canUseInLocation(headBlock.getLocation(), player)) {
+            config.sendMessage(player, "action-sit-region-error");
+            return true;
+        }
+        if (!config.isSameBlockRest() && !sitManager.kickSeatEntitiesFromBlock(headBlock, player)) {
+            return true;
+        }
+        sitManager.createCustomSeat(headBlock, player, true);
+        return true;
     }
 
     private void handlePlayerSit(Cancellable event, Player player, Player target) {
