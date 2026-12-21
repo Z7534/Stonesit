@@ -12,6 +12,13 @@ Stonesit ist das aus **Ztone** ausgelagerte, eigenständige Sit-, Lay-, LegsUp-,
 4. [Konfiguration](#3-konfiguration)
 5. [Kompilierung & Entwicklung](#4-kompilierung--entwicklung)
 6. [Changelog v1.0.0](#5-changelog-v100)
+7. [Changelog v1.1.0](#6-changelog-v110)
+8. [Changelog v1.1.1](#7-changelog-v111)
+9. [Changelog v1.1.2](#8-changelog-v112)
+10. [Changelog v1.1.3](#changelog-v113)
+11. [Changelog v1.2.0](#changelog-v120)
+12. [Changelog v1.2.1](#changelog-v121)
+13. [Changelog v1.2.2](#changelog-v122)
 
 ---
 
@@ -99,8 +106,8 @@ Die fertige JAR liegt unter `build/libs/Stonesit-1.2.1.jar`.
 
 ## Changelog v1.1.3
 
-* **Versionierung:** Patch-Update auf $(System.Collections.Hashtable.T).
-* **Build-Fix: Die Version in der plugin.yml wurde nicht neu erzeugt, daher zeigte /pl eine alte Version. processResources registriert Version und Beschreibung nun als Task-Inputs.**
+* **Versionierung:** Patch-Update auf `1.1.3`.
+* **Build-Fix:** Die Version in der `plugin.yml` wurde nicht neu erzeugt, daher zeigte `/pl` eine alte Version. `processResources` registriert Version und Beschreibung nun als Task-Inputs.
 
 ## Changelog v1.2.0
 
