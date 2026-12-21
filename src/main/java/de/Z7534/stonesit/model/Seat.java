@@ -12,15 +12,21 @@ public final class Seat {
     private final LivingEntity entity;
     private final Entity seatEntity;
     private final Location returnLocation;
+    private final boolean canRotate;
     private final long spawnTimeNano = System.nanoTime();
     private boolean spinning;
 
     public Seat(Block block, Location location, LivingEntity entity, Entity seatEntity, Location returnLocation) {
+        this(block, location, entity, seatEntity, returnLocation, true);
+    }
+
+    public Seat(Block block, Location location, LivingEntity entity, Entity seatEntity, Location returnLocation, boolean canRotate) {
         this.block = block;
         this.location = location;
         this.entity = entity;
         this.seatEntity = seatEntity;
         this.returnLocation = returnLocation;
+        this.canRotate = canRotate;
     }
 
     public Block getBlock() {
@@ -61,5 +67,9 @@ public final class Seat {
 
     public void setSpinning(boolean spinning) {
         this.spinning = spinning;
+    }
+
+    public boolean isCanRotate() {
+        return canRotate;
     }
 }

@@ -919,6 +919,17 @@ public final class StoneSitPose {
         return poseType;
     }
 
+    public BlockFace getDirection() {
+        return direction;
+    }
+
+    public Block getLegsBlock() {
+        if (seat == null || seat.getBlock() == null || direction == null) {
+            return null;
+        }
+        return seat.getBlock().getRelative(direction);
+    }
+
     public int getLayTicks() {
         return layTicks;
     }

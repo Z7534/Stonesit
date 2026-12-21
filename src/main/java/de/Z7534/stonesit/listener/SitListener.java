@@ -115,6 +115,10 @@ public final class SitListener implements Listener {
             return;
         }
 
+        if (trySitOnLayingLegs(event, player, clickedBlock)) {
+            return;
+        }
+
         BlockData blockData = clickedBlock.getBlockData();
         if (!sitManager.isValidSitBlockData(blockData) || sitManager.isBlacklistedSitBlockData(blockData)) {
             return;
@@ -310,7 +314,67 @@ public final class SitListener implements Listener {
         if (!config.isSameBlockRest() && !sitManager.kickSeatEntitiesFromBlock(headBlock, player)) {
             return true;
         }
-        sitManager.createCustomSeat(headBlock, player, true);
+        sitManager.createCustomSeat(headBlock, player, true, true, 0d, 0d, 0d, player.getLocation().getYaw(), true);
+        return true;
+    }
+
+    private boolean trySitOnLayingLegs(PlayerInteractEvent event, Player player, Block clickedBlock) {
+        if (sitManager.getAllPoses().isEmpty()) {
+            return false;
+        }
+        StoneSitPose matchedPose = null;
+        for (StoneSitPose pose : sitManager.getAllPoses().values()) {
+            if (pose == null || pose.getPlayer().equals(player)) {
+                continue;
+            }
+            if (pose.getPoseType() != PoseType.LAY && pose.getPoseType() != PoseType.LEGS_UP) {
+                continue;
+            }
+            Block legsBlock = pose.getLegsBlock();
+            Block headBlock = pose.getSeat().getBlock();
+            if (clickedBlock.equals(legsBlock) || clickedBlock.equals(headBlock)) {
+                matchedPose = pose;
+                break;
+            }
+        }
+        if (matchedPose == null) {
+            return false;
+        }
+        if (!player.isValid() || player.isSneaking() || player.getGameMode() == GameMode.SPECTATOR) {
+            return false;
+        }
+        if (!environmentUtil.isEntityInAllowedWorld(player)) {
+            return false;
+        }
+        Seat existingSeat = sitManager.getSeatByEntity(player);
+        if (existingSeat != null && clickedBlock.equals(existingSeat.getBlock())) {
+            return true;
+        }
+        double maxDistanceSquared = config.getSitMaxDistanceSquared();
+        Location blockLoc = clickedBlock.getLocation();
+        if (maxDistanceSquared > 0d) {
+            Location playerLoc = player.getLocation();
+            double dx = (blockLoc.getX() + 0.5d) - playerLoc.getX();
+            double dy = (blockLoc.getY() + 0.5d) - playerLoc.getY();
+            double dz = (blockLoc.getZ() + 0.5d) - playerLoc.getZ();
+            if ((dx * dx + dy * dy + dz * dz) > maxDistanceSquared) {
+                return false;
+            }
+        }
+        if (!config.isAllowUnsafe() && !clickedBlock.getRelative(BlockFace.UP).isPassable()) {
+            return false;
+        }
+        if (!environmentUtil.canUseInLocation(blockLoc, player)) {
+            config.sendMessage(player, "action-sit-region-error");
+            event.setCancelled(true);
+            return true;
+        }
+        if (!config.isSameBlockRest() && !sitManager.kickSeatEntitiesFromBlock(clickedBlock, player)) {
+            return true;
+        }
+        if (sitManager.createCustomSeat(clickedBlock, player, true, true, 0d, 0d, 0d, player.getLocation().getYaw(), true) != null) {
+            event.setCancelled(true);
+        }
         return true;
     }
 
@@ -658,12 +722,22 @@ public final class SitListener implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onPlayerMove(PlayerMoveEvent event) {
-        if (!event.hasChangedBlock()) return;
-
         Location to = event.getTo();
         if (to == null) return;
 
         Player player = event.getPlayer();
+        if (event.hasChangedOrientation()) {
+            Seat seat = sitManager.getSeatByEntity(player);
+            if (seat != null && seat.isCanRotate() && !seat.isSpinning()) {
+                Entity seatEntity = seat.getSeatEntity();
+                if (seatEntity != null && seatEntity.isValid()) {
+                    seatEntity.setRotation(to.getYaw(), 0f);
+                }
+            }
+        }
+
+        if (!event.hasChangedBlock()) return;
+
         if (sitManager.isPlayerInPlayerSitStack(player)) {
             sitManager.checkPlayerSitStackBans(player, to);
         }

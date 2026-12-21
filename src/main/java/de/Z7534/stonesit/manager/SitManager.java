@@ -193,7 +193,7 @@ public final class SitManager {
             config.sendActionBar(player, "action-sit-info");
         }
 
-        Seat seat = new Seat(block, seatLocation, entity, seatEntity, returnLocation);
+        Seat seat = new Seat(block, seatLocation, entity, seatEntity, returnLocation, canRotate);
         seats.put(entity.getUniqueId(), seat);
         blockSeats.computeIfAbsent(block, b -> new HashSet<>()).add(seat);
         return seat;

@@ -1,6 +1,6 @@
 # 🪑 Stonesit – Sit-, Pose- & PlayerSit-Plugin (Paper 26.2)
 
-Willkommen in der offiziellen Dokumentation für **Stonesit** (Version 1.2.1).  
+Willkommen in der offiziellen Dokumentation für **Stonesit** (Version 1.2.2).  
 Stonesit ist das aus **Ztone** ausgelagerte, eigenständige Sit-, Lay-, LegsUp-, Spin- und PlayerSit-Plugin für Minecraft Paper-, Purpur- und Leaf-Server (API 26.2, Java 25).
 
 ---
@@ -115,3 +115,11 @@ Die fertige JAR liegt unter `build/libs/Stonesit-1.2.1.jar`.
 ### /lay – Auf Kopf & Beine setzen (v1.2.1)
 - Man kann sich nun sowohl auf die Beine als auch auf den Kopf eines mit /lay liegenden Spielers setzen (per /sit **und** per Rechtsklick), ohne den liegenden Spieler rauszukicken.
 - Visuell bleibt der liegende Spieler exakt unverändert; der fehlerhafte headHitbox-ArmorStand wurde entfernt.
+
+---
+
+## Changelog v1.2.2
+
+### /lay – Rechtsklick auf Beine & Live-Rotation (v1.2.2)
+- **Rechtsklick auf die Beine (`trySitOnLayingLegs`):** Spieler können sich nun auch per Rechtsklick auf die Beine eines mit `/lay` oder `/legsup` liegenden Spielers setzen (funktioniert auch auf normalen Vollblöcken).
+- **Zentriertes Sitzen & Live-Bein-Rotation:** Sowohl auf dem Kopf als auch auf den Beinen wird zentriert hingesetzt (`sitInBlockCenter = true`) und der Sitz-ArmorStand dreht sich beim Umschauen live mit der Blickrichtung mit (`Seat.canRotate`), sodass die Beine exakt gerade ausgerichtet werden können.
