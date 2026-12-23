@@ -1,6 +1,6 @@
 # 🪑 Stonesit – Sit-, Pose- & PlayerSit-Plugin (Paper 26.2)
 
-Willkommen in der offiziellen Dokumentation für **Stonesit** (Version 1.3.0).  
+Willkommen in der offiziellen Dokumentation für **Stonesit** (Version 1.4.0).  
 Stonesit ist das aus **Ztone** ausgelagerte, eigenständige Sit-, Lay-, LegsUp-, Spin- und PlayerSit-Plugin für Minecraft Paper-, Purpur- und Leaf-Server (API 26.2, Java 25).
 
 ---
@@ -20,6 +20,7 @@ Stonesit ist das aus **Ztone** ausgelagerte, eigenständige Sit-, Lay-, LegsUp-,
 12. [Changelog v1.2.1](#changelog-v121)
 13. [Changelog v1.2.2](#changelog-v122)
 14. [Changelog v1.3.0](#changelog-v130)
+15. [Changelog v1.4.0](#changelog-v140)
 
 ---
 
@@ -41,6 +42,7 @@ Stonesit ist das aus **Ztone** ausgelagerte, eigenständige Sit-, Lay-, LegsUp-,
 | `/lay` | `/glay`, `/layback`, `/glayback` | Legt dich auf den aktuellen Block | `stonesit.lay` |
 | `/legsup` | `/glegsup` | Legt dich mit angewinkelten Beinen hin | `stonesit.legsup` |
 | `/spin` | `/gspin`, `/stonespin` | Startet eine 360°-Spin-Animation | `stonesit.spin` |
+| `/crawl` | `/gcrawl`, `/stonecrawl` | Lässt dich am Boden kriechen (1-Block-Tunnel) | `stonesit.crawl` |
 | `/stonesitreload` | `/gsitreload` | Lädt `config.yml` neu | `stonesit.reload` |
 
 ---
@@ -141,3 +143,14 @@ Die fertige JAR liegt unter `build/libs/Stonesit-1.2.1.jar`.
 * **Live-Update-Checker (`GitHubUpdateChecker`):**
   * Prüft im laufenden Betrieb alle 5 Minuten asynchron mit HTTP-`ETag`/`If-None-Match` (`304 Not Modified`) auf neue GitHub Releases.
   * Informiert alle aktuell online befindlichen Admins (OP oder `stonesit.admin`) sofort im Chat per klickbarer SmallCaps-Nachricht mit einheitlichem `»`-Prefix & Hover-URL (1× pro neuer Version, Join-Hinweis bleibt zusätzlich aktiv).
+
+---
+
+## Changelog v1.4.0
+
+### 🐍 Neues Feature: `/crawl` (Kriechen)
+* **Versionierung:** Plugin auf Version `1.4.0` (`+0.1.0` Minor) angehoben.
+* **Kriech-Befehl (`/crawl`, Aliase `/gcrawl`, `/stonecrawl`):**
+  * Ermöglicht das Kriechen am Boden (inkl. 1-Block-Tunneln) über clientseitige Fake-Barrier-Blöcke und serverseitigen Swim-Pose-Lock (`CrawlManager`, `CrawlCommand`, `CrawlListener`).
+  * Respektiert Welt-/Regions-/Claims-/WorldGuard-Regeln, Command-Blacklist, `get-up-sneak` und `get-up-damage`.
+  * Neue Permission `stonesit.crawl` (in `stonesit.pose.*` und `stonesit.*` enthalten) sowie PlaceholderAPI-Support (`%stonesit_crawling%` und `%stonesit_pose%` → `crawl`).

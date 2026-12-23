@@ -54,6 +54,7 @@ public final class SitManager {
     private final StoneSitConfig config;
     private final EnvironmentUtil environmentUtil;
     private final ZtoneClaimsHook ztoneClaimsHook;
+    private CrawlManager crawlManager;
 
     private final Map<UUID, Seat> seats = new HashMap<>();
     private final Map<Block, Set<Seat>> blockSeats = new HashMap<>();
@@ -78,6 +79,10 @@ public final class SitManager {
         this.config = config;
         this.environmentUtil = environmentUtil;
         this.ztoneClaimsHook = ztoneClaimsHook;
+    }
+
+    public void setCrawlManager(CrawlManager crawlManager) {
+        this.crawlManager = crawlManager;
     }
 
     public Map<UUID, Seat> getAllSeats() {
@@ -171,6 +176,9 @@ public final class SitManager {
         }
 
         if (entity instanceof Player player) {
+            if (crawlManager != null) {
+                crawlManager.stopCrawl(player);
+            }
             StoneSitPose pose = getPoseByPlayer(player);
             if (pose != null) {
                 removePose(pose, StopReason.SWITCH);
@@ -559,6 +567,9 @@ public final class SitManager {
     public StoneSitPose createPose(Block block, Player player, PoseType poseType, double xOffset, double yOffset, double zOffset, float seatRotation, boolean sitInBlockCenter) {
         if (player == null || !player.isValid() || !StoneSitPose.isAvailable()) {
             return null;
+        }
+        if (crawlManager != null) {
+            crawlManager.stopCrawl(player);
         }
 
         StoneSitPose existingPose = getPoseByPlayer(player);

@@ -28,6 +28,11 @@ commands:
     usage: /<command>
     aliases: [gspin, stonespin]
     permission: stonesit.spin
+  crawl:
+    description: Laesst dich am Boden kriechen
+    usage: /<command>
+    aliases: [gcrawl, stonecrawl]
+    permission: stonesit.crawl
   stonesitreload:
     description: Laedt die Stonesit-Konfiguration neu
     usage: /<command>
@@ -68,12 +73,13 @@ permissions:
     description: Erlaubt das Hinsetzen per Rechtsklick auf Stufen/Treppen/Teppiche
     default: true
   stonesit.pose.*:
-    description: Alle Pose-Berechtigungen (/lay, /legsup, /spin)
+    description: Alle Pose-Berechtigungen (/lay, /legsup, /spin, /crawl)
     default: true
     children:
       stonesit.lay: true
       stonesit.legsup: true
       stonesit.spin: true
+      stonesit.crawl: true
   stonesit.lay:
     description: Erlaubt die Nutzung von /lay
     default: true
@@ -82,6 +88,9 @@ permissions:
     default: true
   stonesit.spin:
     description: Erlaubt die Nutzung von /spin
+    default: true
+  stonesit.crawl:
+    description: Erlaubt die Nutzung von /crawl
     default: true
   stonesit.playersit.*:
     description: Alle PlayerSit Berechtigungen

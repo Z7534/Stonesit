@@ -1,5 +1,6 @@
 package de.Z7534.stonesit.hook;
 
+import de.Z7534.stonesit.manager.CrawlManager;
 import de.Z7534.stonesit.manager.SitManager;
 import de.Z7534.stonesit.model.StoneSitPose;
 import me.clip.placeholderapi.expansion.PlaceholderExpansion;
@@ -10,10 +11,12 @@ import org.jetbrains.annotations.Nullable;
 public final class StoneSitPlaceholderExpansion extends PlaceholderExpansion {
 
     private final SitManager sitManager;
+    private final CrawlManager crawlManager;
     private final String identifier;
 
-    public StoneSitPlaceholderExpansion(SitManager sitManager, String identifier) {
+    public StoneSitPlaceholderExpansion(SitManager sitManager, CrawlManager crawlManager, String identifier) {
         this.sitManager = sitManager;
+        this.crawlManager = crawlManager;
         this.identifier = identifier;
     }
 
@@ -47,8 +50,13 @@ public final class StoneSitPlaceholderExpansion extends PlaceholderExpansion {
             case "blocksitting" -> String.valueOf(sitManager.isEntitySitting(player));
             case "playersitting" -> String.valueOf(sitManager.isPlayerInPlayerSitStack(player));
             case "spinning" -> String.valueOf(sitManager.isPlayerSpinning(player));
-            case "posing" -> String.valueOf(sitManager.isPlayerPosing(player) || sitManager.isPlayerSpinning(player));
+            case "crawling" -> String.valueOf(crawlManager != null && crawlManager.isCrawling(player));
+            case "posing" -> String.valueOf(sitManager.isPlayerPosing(player) || sitManager.isPlayerSpinning(player)
+                    || (crawlManager != null && crawlManager.isCrawling(player)));
             case "pose" -> {
+                if (crawlManager != null && crawlManager.isCrawling(player)) {
+                    yield "crawl";
+                }
                 if (sitManager.isPlayerSpinning(player)) {
                     yield "spin";
                 }

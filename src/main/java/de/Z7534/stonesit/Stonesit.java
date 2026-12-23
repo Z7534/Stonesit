@@ -1,5 +1,6 @@
 package de.Z7534.stonesit;
 
+import de.Z7534.stonesit.command.CrawlCommand;
 import de.Z7534.stonesit.command.PoseCommand;
 import de.Z7534.stonesit.command.SitCommand;
 import de.Z7534.stonesit.command.SpinCommand;
@@ -8,7 +9,9 @@ import de.Z7534.stonesit.config.StoneSitConfig;
 import de.Z7534.stonesit.hook.StoneSitPlaceholderExpansion;
 import de.Z7534.stonesit.hook.WorldGuardHook;
 import de.Z7534.stonesit.hook.ZtoneClaimsHook;
+import de.Z7534.stonesit.listener.CrawlListener;
 import de.Z7534.stonesit.listener.SitListener;
+import de.Z7534.stonesit.manager.CrawlManager;
 import de.Z7534.stonesit.manager.SitManager;
 import de.Z7534.stonesit.model.PoseType;
 import de.Z7534.stonesit.model.StopReason;
@@ -25,8 +28,10 @@ public final class Stonesit extends JavaPlugin {
     private WorldGuardHook worldGuardHook;
     private ZtoneClaimsHook ztoneClaimsHook;
     private SitManager sitManager;
+    private CrawlManager crawlManager;
     private EnvironmentUtil environmentUtil;
     private SitListener sitListener;
+    private CrawlListener crawlListener;
     private StoneSitPlaceholderExpansion stonesitExpansion;
     private StoneSitPlaceholderExpansion gsitExpansion;
 
@@ -47,9 +52,13 @@ public final class Stonesit extends JavaPlugin {
         this.ztoneClaimsHook = new ZtoneClaimsHook();
         this.environmentUtil = new EnvironmentUtil(this, config, worldGuardHook, ztoneClaimsHook);
         this.sitManager = new SitManager(this, config, environmentUtil, ztoneClaimsHook);
+        this.crawlManager = new CrawlManager(this, config, sitManager, environmentUtil);
+        this.sitManager.setCrawlManager(crawlManager);
 
         this.sitListener = new SitListener(this, config, sitManager, environmentUtil, ztoneClaimsHook);
         Bukkit.getPluginManager().registerEvents(sitListener, this);
+        this.crawlListener = new CrawlListener(config, crawlManager);
+        Bukkit.getPluginManager().registerEvents(crawlListener, this);
 
         SitCommand sitExecutor = new SitCommand(config, sitManager, environmentUtil);
         PluginCommand sitCmd = getCommand("sit");
@@ -85,6 +94,13 @@ public final class Stonesit extends JavaPlugin {
             spinCmd.setTabCompleter(spinExecutor);
         }
 
+        CrawlCommand crawlExecutor = new CrawlCommand(config, crawlManager, environmentUtil);
+        PluginCommand crawlCmd = getCommand("crawl");
+        if (crawlCmd != null) {
+            crawlCmd.setExecutor(crawlExecutor);
+            crawlCmd.setTabCompleter(crawlExecutor);
+        }
+
         StoneSitReloadCommand reloadExecutor = new StoneSitReloadCommand(config);
         PluginCommand reloadCmd = getCommand("stonesitreload");
         if (reloadCmd != null) {
@@ -94,9 +110,9 @@ public final class Stonesit extends JavaPlugin {
 
         if (Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) {
             try {
-                this.stonesitExpansion = new StoneSitPlaceholderExpansion(sitManager, "stonesit");
+                this.stonesitExpansion = new StoneSitPlaceholderExpansion(sitManager, crawlManager, "stonesit");
                 this.stonesitExpansion.register();
-                this.gsitExpansion = new StoneSitPlaceholderExpansion(sitManager, "gsit");
+                this.gsitExpansion = new StoneSitPlaceholderExpansion(sitManager, crawlManager, "gsit");
                 this.gsitExpansion.register();
             } catch (Throwable ignored) {
             }
@@ -112,6 +128,13 @@ public final class Stonesit extends JavaPlugin {
         if (sitListener != null) {
             HandlerList.unregisterAll(sitListener);
             sitListener = null;
+        }
+        if (crawlListener != null) {
+            HandlerList.unregisterAll(crawlListener);
+            crawlListener = null;
+        }
+        if (crawlManager != null) {
+            crawlManager.stopAllCrawls();
         }
         if (sitManager != null) {
             sitManager.removeAllSeats();
@@ -136,6 +159,9 @@ public final class Stonesit extends JavaPlugin {
     }
 
     public void reload() {
+        if (crawlManager != null) {
+            crawlManager.stopAllCrawls();
+        }
         if (sitManager != null) {
             sitManager.removeAllSeats();
             sitManager.removeAllPoses();
@@ -150,9 +176,16 @@ public final class Stonesit extends JavaPlugin {
      * Oeffentliche Hook-Methode fuer externe Plugins (z. B. Ztone Claims/PvPManager).
      */
     public void stopAllForPlayer(Player player) {
+        if (crawlManager != null && player != null) {
+            crawlManager.stopCrawl(player);
+        }
         if (sitManager != null && player != null) {
             sitManager.stopAllForPlayer(player, StopReason.PLUGIN);
         }
+    }
+
+    public CrawlManager getCrawlManager() {
+        return crawlManager;
     }
 
     public StoneSitConfig getSitConfig() {

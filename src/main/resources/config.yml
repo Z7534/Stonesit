@@ -156,6 +156,12 @@ messages:
   action-pose-error: "<prefix> <red>Wegen eines Fehlers kannst du dich hier nicht hinlegen!</red>"
   action-pose-info: "<gold><lang:key.sneak></gold> <green>zum Aufstehen</green>"
 
+  action-crawl-now-error: "<prefix> <red>Du kannst gerade nicht kriechen!</red>"
+  action-crawl-world-error: "<prefix> <red>Du kannst in dieser Welt nicht kriechen!</red>"
+  action-crawl-region-error: "<prefix> <red>Du kannst in dieser Region nicht kriechen!</red>"
+  action-crawl-error: "<prefix> <red>Wegen eines Fehlers kannst du hier nicht kriechen!</red>"
+  action-crawl-info: "<gold><lang:key.sneak></gold> <green>zum Aufstehen</green>"
+
   action-playersit-info: "<gold><lang:key.sneak></gold> <green>zum Aufstehen</green>"
   action-playersit-admin-protected: "<prefix> <red>Du kannst <yellow>{player}</yellow> nicht von deinem Kopf werfen!</red>"
   action-playersit-onsit-blocked: "<prefix> <red>Du kannst dich nicht auf den Kopf von <yellow>{player}</yellow> setzen!</red>"
