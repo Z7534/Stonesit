@@ -1,6 +1,6 @@
 # 🪑 Stonesit – Sit-, Pose- & PlayerSit-Plugin (Paper 26.2)
 
-Willkommen in der offiziellen Dokumentation für **Stonesit** (Version 1.4.0).  
+Willkommen in der offiziellen Dokumentation für **Stonesit** (Version 1.4.1).  
 Stonesit ist das aus **Ztone** ausgelagerte, eigenständige Sit-, Lay-, LegsUp-, Spin- und PlayerSit-Plugin für Minecraft Paper-, Purpur- und Leaf-Server (API 26.2, Java 25).
 
 ---
@@ -21,6 +21,7 @@ Stonesit ist das aus **Ztone** ausgelagerte, eigenständige Sit-, Lay-, LegsUp-,
 13. [Changelog v1.2.2](#changelog-v122)
 14. [Changelog v1.3.0](#changelog-v130)
 15. [Changelog v1.4.0](#changelog-v140)
+16. [Changelog v1.4.1](#changelog-v141)
 
 ---
 
@@ -154,3 +155,12 @@ Die fertige JAR liegt unter `build/libs/Stonesit-1.2.1.jar`.
   * Ermöglicht das Kriechen am Boden (inkl. 1-Block-Tunneln) über clientseitige Fake-Barrier-Blöcke und serverseitigen Swim-Pose-Lock (`CrawlManager`, `CrawlCommand`, `CrawlListener`).
   * Respektiert Welt-/Regions-/Claims-/WorldGuard-Regeln, Command-Blacklist, `get-up-sneak` und `get-up-damage`.
   * Neue Permission `stonesit.crawl` (in `stonesit.pose.*` und `stonesit.*` enthalten) sowie PlaceholderAPI-Support (`%stonesit_crawling%` und `%stonesit_pose%` → `crawl`).
+
+---
+
+## Changelog v1.4.1
+
+### 🛡️ Sicherheits- & Exploit-Fixes
+* **Versionierung:** Plugin auf Version `1.4.1` (`+0.0.1` Patch) angehoben.
+* **Fallschaden-Bypass behoben (`SitListener`):** Vor dem Hinsetzen per Block-Klick, Lay-Bein-Klick, Lay-Spieler-Klick und PlayerSit wird nun geprüft, dass der Spieler am Boden steht (`isOnGround() && fallDistance < 1.5f`).
+* **Wand-Clipping behoben (`SitListener.trySitOnLayingPlayer`):** Prüft nun Weltgleichheit, Maximaldistanz (`<= 4.5` Blöcke) und Sichtlinie (`hasLineOfSight`), bevor sich ein Spieler auf einen liegenden Spieler setzen darf.
