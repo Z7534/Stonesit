@@ -127,7 +127,7 @@ public final class SitListener implements Listener {
         if (!player.isValid() || player.isSneaking() || player.getGameMode() == GameMode.SPECTATOR) {
             return;
         }
-        if (!player.isOnGround() || player.getFallDistance() >= 1.5f) {
+        if (!canSitFromCurrentState(player)) {
             return;
         }
 
@@ -284,6 +284,30 @@ public final class SitListener implements Listener {
         }
     }
 
+    private boolean canSitFromCurrentState(Player player) {
+        if (player.getFallDistance() >= 1.5f) {
+            return false;
+        }
+        if (player.isOnGround()) {
+            return true;
+        }
+        if (sitManager.isEntitySitting(player) || sitManager.isPlayerPosing(player)) {
+            return true;
+        }
+        if (sitManager.isPlayerSittingOnEntity(player)) {
+            Entity bottom = PassengerUtil.getBottomEntityVehicle(player);
+            if (bottom != null && !bottom.equals(player)) {
+                if (bottom.isOnGround() && bottom.getFallDistance() < 1.5f) {
+                    return true;
+                }
+                if (bottom.getScoreboardTags().contains(SitManager.SIT_TAG)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     private boolean trySitOnLayingPlayer(Cancellable event, Player player, Player target) {
         if (target == null || target.equals(player)) {
             return false;
@@ -296,7 +320,7 @@ public final class SitListener implements Listener {
         if (!player.isValid() || player.isSneaking() || player.getGameMode() == GameMode.SPECTATOR) {
             return true;
         }
-        if (!player.isOnGround() || player.getFallDistance() >= 1.5f) {
+        if (!canSitFromCurrentState(player)) {
             return true;
         }
         if (!EnvironmentUtil.hasPermission(player, "stonesit.sit", "stonesit.sitclick", "stonesit.sit.*", "GSit.Sit", "GSit.SitClick", "GSit.Sit.*")) {
@@ -354,7 +378,7 @@ public final class SitListener implements Listener {
         if (!player.isValid() || player.isSneaking() || player.getGameMode() == GameMode.SPECTATOR) {
             return false;
         }
-        if (!player.isOnGround() || player.getFallDistance() >= 1.5f) {
+        if (!canSitFromCurrentState(player)) {
             return false;
         }
         if (!environmentUtil.isEntityInAllowedWorld(player)) {
@@ -408,7 +432,7 @@ public final class SitListener implements Listener {
         if (!player.isValid() || !target.isValid() || player.isSneaking() || player.getGameMode() == GameMode.SPECTATOR) {
             return;
         }
-        if (!player.isOnGround() || player.getFallDistance() >= 1.5f) {
+        if (!canSitFromCurrentState(player)) {
             return;
         }
 

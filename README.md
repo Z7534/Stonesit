@@ -1,6 +1,6 @@
 # 🪑 Stonesit – Sit-, Pose- & PlayerSit-Plugin (Paper 26.2)
 
-Willkommen in der offiziellen Dokumentation für **Stonesit** (Version 1.4.1).  
+Willkommen in der offiziellen Dokumentation für **Stonesit** (Version 1.4.2).  
 Stonesit ist das aus **Ztone** ausgelagerte, eigenständige Sit-, Lay-, LegsUp-, Spin- und PlayerSit-Plugin für Minecraft Paper-, Purpur- und Leaf-Server (API 26.2, Java 25).
 
 ---
@@ -22,6 +22,7 @@ Stonesit ist das aus **Ztone** ausgelagerte, eigenständige Sit-, Lay-, LegsUp-,
 14. [Changelog v1.3.0](#changelog-v130)
 15. [Changelog v1.4.0](#changelog-v140)
 16. [Changelog v1.4.1](#changelog-v141)
+17. [Changelog v1.4.2](#changelog-v142)
 
 ---
 
@@ -69,7 +70,7 @@ Alle Nachrichten werden automatisch in SmallCaps formatiert.
 $env:JAVA_HOME = "C:\Program Files\Java\jdk-25.0.3"
 .\gradlew.bat build --no-daemon
 ```
-Die fertige JAR liegt unter `build/libs/Stonesit-1.2.1.jar`.
+Die fertige JAR liegt unter `build/libs/Stonesit-1.4.2.jar`.
 
 ---
 
@@ -164,3 +165,11 @@ Die fertige JAR liegt unter `build/libs/Stonesit-1.2.1.jar`.
 * **Versionierung:** Plugin auf Version `1.4.1` (`+0.0.1` Patch) angehoben.
 * **Fallschaden-Bypass behoben (`SitListener`):** Vor dem Hinsetzen per Block-Klick, Lay-Bein-Klick, Lay-Spieler-Klick und PlayerSit wird nun geprüft, dass der Spieler am Boden steht (`isOnGround() && fallDistance < 1.5f`).
 * **Wand-Clipping behoben (`SitListener.trySitOnLayingPlayer`):** Prüft nun Weltgleichheit, Maximaldistanz (`<= 4.5` Blöcke) und Sichtlinie (`hasLineOfSight`), bevor sich ein Spieler auf einen liegenden Spieler setzen darf.
+
+---
+
+## Changelog v1.4.2
+
+### 🪑 Schnelles Sitz-Wechseln („Teppich-Rutschen") wiederhergestellt
+* **Versionierung:** Plugin auf Version `1.4.2` (`+0.0.1` Patch) angehoben.
+* **Sitz-Wechsel-Fix (`SitListener.canSitFromCurrentState`):** Spieler, die bereits auf einem Sitz (`Seat`), in einer Pose (`/lay`, `/legsup`, `/spin`) oder auf einem am Boden stehenden/sitzenden PlayerSit-Stapel sitzen, können nun wieder direkt und schnell per Rechtsklick von Block zu Block (z. B. von Teppich zu Teppich / Stufe zu Stufe) sowie auf liegende oder stehende Spieler wechseln – da beim Sitzen auf einem ArmorStand `player.isOnGround()` serverseitig `false` liefert. Der Fallschaden-Bypass-Schutz beim Fallen in der Luft (`!isOnGround() || fallDistance >= 1.5f`) bleibt vollständig aktiv.
