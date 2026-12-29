@@ -1,6 +1,6 @@
 # 🪑 Stonesit – Sit-, Pose- & PlayerSit-Plugin (Paper 26.2)
 
-Willkommen in der offiziellen Dokumentation für **Stonesit** (Version 1.4.2).  
+Willkommen in der offiziellen Dokumentation für **Stonesit** (Version 1.4.3).  
 Stonesit ist das aus **Ztone** ausgelagerte, eigenständige Sit-, Lay-, LegsUp-, Spin- und PlayerSit-Plugin für Minecraft Paper-, Purpur- und Leaf-Server (API 26.2, Java 25).
 
 ---
@@ -23,6 +23,7 @@ Stonesit ist das aus **Ztone** ausgelagerte, eigenständige Sit-, Lay-, LegsUp-,
 15. [Changelog v1.4.0](#changelog-v140)
 16. [Changelog v1.4.1](#changelog-v141)
 17. [Changelog v1.4.2](#changelog-v142)
+18. [Changelog v1.4.3](#changelog-v143)
 
 ---
 
@@ -173,3 +174,11 @@ Die fertige JAR liegt unter `build/libs/Stonesit-1.4.2.jar`.
 ### 🪑 Schnelles Sitz-Wechseln („Teppich-Rutschen") wiederhergestellt
 * **Versionierung:** Plugin auf Version `1.4.2` (`+0.0.1` Patch) angehoben.
 * **Sitz-Wechsel-Fix (`SitListener.canSitFromCurrentState`):** Spieler, die bereits auf einem Sitz (`Seat`), in einer Pose (`/lay`, `/legsup`, `/spin`) oder auf einem am Boden stehenden/sitzenden PlayerSit-Stapel sitzen, können nun wieder direkt und schnell per Rechtsklick von Block zu Block (z. B. von Teppich zu Teppich / Stufe zu Stufe) sowie auf liegende oder stehende Spieler wechseln – da beim Sitzen auf einem ArmorStand `player.isOnGround()` serverseitig `false` liefert. Der Fallschaden-Bypass-Schutz beim Fallen in der Luft (`!isOnGround() || fallDistance >= 1.5f`) bleibt vollständig aktiv.
+
+---
+
+## Changelog v1.4.3
+
+### 🧢 PlayerSit jederzeit möglich (auch im Flug / in der Luft)
+* **Versionierung:** Plugin auf Version `1.4.3` (`+0.0.1` Patch) angehoben.
+* **Kopf-Sitzen ohne Boden-Zwang (`SitListener.handlePlayerSit`):** Die Boden-/Fallschaden-Prüfung (`canSitFromCurrentState`) wurde aus `handlePlayerSit` entfernt, sodass sich Spieler nun **immer** auf die Köpfe anderer Spieler setzen können – unabhängig davon, ob der sitzende Spieler oder das Ziel gerade fliegt, springt, schwimmt oder in der Luft ist. Der Fallschaden-Bypass-Schutz für Block-Sitzen (`onPlayerInteractBlock`) und liegende Spieler bleibt unverändert aktiv.
